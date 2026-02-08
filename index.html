@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomaChat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+        #app {
+            width: 400px;
+            background: white;
+            margin-top: 50px;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        #menu {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        #menu button {
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #6c5ce7;
+            color: white;
+        }
+        #chat {
+            height: 400px;
+            background: #e6e6e6;
+            padding: 10px;
+            overflow-y: auto;
+            border-radius: 5px;
+        }
+        #chat p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <h1>HomaChat 🐹</h1>
+        <div id="menu">
+            <button onclick="openCase(25)">🎁 Кейс за 25 монет</button>
+            <button onclick="openCase(50)">🎁 Кейс за 50 монет</button>
+            <button onclick="showBalance()">💰 Баланс</button>
+        </div>
+        <div id="chat"></div>
+    </div>
+
+    <script>
+        let coins = 100;
+
+        function showBalance() {
+            addMessage(`💰 У тебе ${coins} монет`);
+        }
+
+        function openCase(price) {
+            if(coins < price){
+                addMessage("❌ Недостатньо монет");
+                return;
+            }
+            coins -= price;
+
+            // Випадання предметів
+            const items25 = ["🟫 Обычный","🟦 Редкий","🟨 Легендарка"];
+            const chance25 = [0.7, 0.25, 0.05]; // ймовірності
+            const items50 = ["🟦 Редкий","🟪 Эпик","🟨 Легендарка"];
+            const chance50 = [0.6, 0.3, 0.1];
+
+            let items, chance;
+            if(price === 25){
+                items = items25; chance = chance25;
+            } else {
+                items = items50; chance = chance50;
+            }
+
+            const rand = Math.random();
+            let sum = 0;
+            let item;
+            for(let i=0;i<items.length;i++){
+                sum += chance[i];
+                if(rand <= sum){
+                    item = items[i];
+                    break;
+                }
+            }
+
+            addMessage(`🎁 Кейс за ${price} монет відкрито! Випало: ${item}\n💰 Залишок: ${coins}`);
+        }
+
+        function addMessage(text){
+            const chat = document.getElementById("chat");
+            chat.innerHTML += `<p>${text}</p>`;
+            chat.scrollTop = chat.scrollHeight;
+        }
+    </script>
+</body>
+</html>
